@@ -34,7 +34,7 @@ jobs:
     strategy:
       matrix:
         architecture: ${{ fromJson(needs.get-architectures.outputs.architectures) }}
-    uses: canonical/identity-team/.github/workflows/_rock-build.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-build.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       structure-tests-enabled: true
       architecture: ${{ matrix.architecture }}
@@ -45,14 +45,14 @@ jobs:
     permissions:
       packages: write
       contents: read
-    uses: canonical/identity-team/.github/workflows/_rock-gh-publish-third-party.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-gh-publish-third-party.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       candidate: true
 
   oci-publish:
     if: ${{ github.ref == 'refs/heads/main' }}
     needs: [build, promote]
-    uses: canonical/identity-team/.github/workflows/_rock-oci-publish.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-oci-publish.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       edge-release: false
       eol-stable-release: "3 month"
@@ -81,7 +81,7 @@ jobs:
       actions: read
       contents: read
       packages: read
-    uses: canonical/identity-team/.github/workflows/_rock-scan.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-scan.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       image: ${{ needs.gh-publish.outputs.image }}
       exit-code: '1'
@@ -95,7 +95,7 @@ jobs:
     permissions:
       packages: write
       contents: write
-    uses: canonical/identity-team/.github/workflows/_rock-promote.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-promote.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       candidate-image: ${{ needs.gh-publish.outputs.image }}
       release-tag: ${{ needs.gh-publish.outputs.version }}
